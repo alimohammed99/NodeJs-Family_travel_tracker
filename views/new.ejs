@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f3">
+  <title>Add a traveler — Our Atlas</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <link rel="stylesheet" href="./styles/new.css">
+</head>
+
+<body>
+  <main class="member-card">
+    <a class="back-link" href="/">← Back to your map</a>
+    <p class="eyebrow">More stories, more stamps</p>
+    <h1>Add your travel buddy.</h1>
+    <p class="subhead">Make a little space on the map for someone you love exploring with.</p>
+    <% if (locals.error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <form action="/new" method="post">
+    <label for="traveler-name">What's their name?</label>
+    <input id="traveler-name" type="text" name="name" placeholder="e.g. Alex" autocomplete="name" required>
+
+    <fieldset>
+    <legend>Pick their unique map color</legend>
+    <div class="color-picker">
+    <% const colorOptions = [
+      { name: "red", hex: "#d96b5f" }, { name: "orange", hex: "#e88f4e" },
+      { name: "yellow", hex: "#e5b84f" }, { name: "olive", hex: "#9aaa56" },
+      { name: "green", hex: "#4c9a70" }, { name: "teal", hex: "#39a69a" },
+      { name: "blue", hex: "#568fbf" }, { name: "violet", hex: "#8876b9" },
+      { name: "purple", hex: "#ad74a8" }, { name: "pink", hex: "#d77791" }
+    ]; %>
+    <% colorOptions.filter(option => availableColors.includes(option.name)).forEach(option => { %>
+      <input type="radio" name="color" id="color-<%= option.name %>" value="<%= option.name %>" <%= defaultColor === option.name ? "checked" : "" %> required>
+      <label for="color-<%= option.name %>" title="<%= option.name %>"><span style="--swatch-color: <%= option.hex %>;"></span><span class="color-name"><%= option.name %></span></label>
+    <% }); %>
+    </div>
+    </fieldset>
+    <% if (availableColors.length === 0) { %>
+      <p class="form-error" role="status">All traveler colors are in use. Choose a new color option to add another traveler.</p>
+    <% } %>
+    <button class="member-submit" type="submit" <%= availableColors.length === 0 ? "disabled" : "" %>>Add to the family map</button>
+  </form>
+  </main>
+</body>
+
+</html>

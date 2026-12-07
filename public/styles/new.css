@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+body { display: grid; min-height: 100vh; place-items: center; padding: 28px 18px; }
+.member-card { width: min(100%, 520px); padding: clamp(26px, 6vw, 48px); border: 1px solid #edf0e9; border-radius: 26px; background: rgba(255,255,255,.94); box-shadow: 0 20px 60px #173e3012; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 34px; color: #748581; text-decoration: none; font-size: 12px; font-weight: 600; }
+.back-link:hover { color: #176b58; }
+.member-card h1 { margin: 0; color: #192d2c; font: 700 clamp(30px, 6vw, 40px)/1.12 'Playfair Display', Georgia, serif; letter-spacing: -.04em; }
+.member-card .subhead { margin: 11px 0 30px; color: #748581; font-size: 14px; line-height: 1.6; }
+.member-card form > label, .member-card legend { display: block; margin-bottom: 10px; color: #344947; font-size: 12px; font-weight: 700; }
+.member-card input[type='text'] { width: 100%; height: 50px; margin: 0 0 27px; padding: 0 15px; border: 1px solid #e5ebe5; border-radius: 12px; background: #fafbf9; color: #192d2c; font-size: 14px; }
+.member-card input[type='text']:focus { border-color: #9ac8b2; outline: 0; box-shadow: 0 0 0 4px #e9f4ec; }
+.member-card fieldset { margin: 0; padding: 0; border: 0; }
+.member-card legend { padding: 0; }
+.color-picker { display: flex; flex-wrap: wrap; gap: 13px; margin-bottom: 30px; }
+.color-picker input[type='radio'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.color-picker label { display: flex; width: 58px; height: 60px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: 0; border: 2px solid transparent; border-radius: 12px; cursor: pointer; }
+.color-picker label span:first-child { display: block; width: 27px; height: 27px; border: 3px solid white; border-radius: 50%; background: var(--swatch-color); box-shadow: 0 2px 7px #172d2d1b; transition: transform .18s ease; }
+.color-picker .color-name { color: #748581; font-size: 9px; text-transform: capitalize; }
+.color-picker label:hover span:first-child { transform: scale(1.12); }
+.color-picker input:checked + label { border-color: #344947; }
+.color-picker input:focus-visible + label { outline: 3px solid #e8ae59; outline-offset: 3px; }
+.color-picker .red { background: #d96b5f; }.color-picker .orange { background: #e88f4e; }.color-picker .yellow { background: #e5b84f; }.color-picker .olive { background: #9aaa56; }.color-picker .green { background: #4c9a70; }.color-picker .teal { background: #39a69a; }.color-picker .blue { background: #568fbf; }.color-picker .violet { background: #8876b9; }.color-picker .purple { background: #ad74a8; }.color-picker .pink { background: #d77791; }
+.member-submit { width: 100%; min-height: 50px; border: 0; border-radius: 12px; background: #176b58; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.member-submit:hover { background: #105342; transform: translateY(-1px); box-shadow: 0 8px 16px #176b582b; }
+.member-submit:disabled { background: #9aa6a1; cursor: not-allowed; box-shadow: none; transform: none; }
+.form-error { margin: 0 0 18px; color: #aa4238; font-size: 13px; }

@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --ink: #192d2c;
+  --muted: #748581;
+  --paper: #f7f8f3;
+  --green: #176b58;
+  --line: #e8ede7;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 82% 5%, #eaf3e8 0, transparent 28rem), var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input { font: inherit; }
+button:focus-visible, input:focus-visible, a:focus-visible, label:focus-visible { outline: 3px solid #e8ae59; outline-offset: 3px; }
+
+.dashboard { width: min(1320px, calc(100% - 64px)); margin: 0 auto; padding: 28px 0 40px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 38px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 15px; background: #dceee4; font-size: 21px; }
+.brand-name { font-weight: 700; letter-spacing: -.04em; font-size: 17px; }
+.brand-name span { color: var(--green); }
+.top-note { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.top-note::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #e5a34c; box-shadow: 0 0 0 4px #f6ead8; }
+
+.welcome { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+.eyebrow { margin: 0 0 9px; color: var(--green); text-transform: uppercase; letter-spacing: .15em; font-weight: 700; font-size: 10px; }
+.welcome h1 { margin: 0; font: 700 clamp(32px, 4vw, 47px)/1.1 'Playfair Display', Georgia, serif; letter-spacing: -.045em; }
+.welcome-copy { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+.family-form { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.family-form > input[type='submit'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.family-form > label { display: inline-flex; align-items: center; justify-content: center; min-height: 39px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.72); color: #677773; font-size: 12px; font-weight: 600; cursor: pointer; transition: .2s ease; }
+.family-form > label.traveler-chip { gap: 8px; }
+.traveler-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; background: var(--traveler-color, #176b58); box-shadow: 0 0 0 3px color-mix(in srgb, var(--traveler-color, #176b58) 17%, white); }
+.family-form > input[type='submit']:focus-visible + label { outline: 3px solid #e8ae59; outline-offset: 3px; }
+.family-form > input[type='submit']:active + label, .family-form > label:hover { border-color: #c9ded2; color: var(--green); transform: translateY(-1px); }
+.family-form > label[for='tab'] { border-style: dashed; background: transparent; color: var(--green); }
+
+.trip-panel { display: grid; grid-template-columns: 1.15fr .85fr; min-height: 168px; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 12px 38px #173e3010; }
+.trip-intro { display: flex; flex-direction: column; justify-content: center; padding: 27px 34px; }
+.trip-intro h2 { margin: 0; font: 600 24px/1.2 'Playfair Display', Georgia, serif; }
+.trip-intro p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.add-form { display: flex; gap: 9px; margin-top: 22px; }
+.add-form input[type='text'] { width: min(100%, 370px); min-width: 0; height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: #fafbf9; color: var(--ink); font-size: 13px; transition: border .2s, box-shadow .2s; }
+.add-form input[type='text']::placeholder { color: #9aa7a2; }
+.add-form input[type='text']:focus { border-color: #9ac8b2; outline: 0; box-shadow: 0 0 0 4px #e9f4ec; }
+.add-form button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 106px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--green); color: white; font-size: 13px; font-weight: 700; cursor: pointer; transition: .2s ease; }
+.add-form button:hover { background: #105342; transform: translateY(-1px); box-shadow: 0 7px 15px #176b582b; }
+.trip-stat { display: flex; align-items: center; gap: 18px; margin: 18px; padding: 22px 28px; border-radius: 18px; background: #eff6ee; }
+.stat-icon { display: grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; border-radius: 15px; background: white; color: var(--green); font-size: 22px; }
+.stat-number { font: 700 39px/1 'Playfair Display', Georgia, serif; letter-spacing: -.05em; }
+.stat-caption { margin-top: 5px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+
+.map-heading { display: flex; align-items: center; justify-content: space-between; margin: 34px 4px 14px; }
+.map-heading h2 { margin: 0; font: 600 20px 'Playfair Display', Georgia, serif; }
+.map-heading span { color: var(--muted); font-size: 12px; }
+.map-card { position: relative; overflow: hidden; min-height: 330px; padding: 20px 30px 14px; border: 1px solid #edf0e9; border-radius: 24px; background: linear-gradient(145deg, #fff 0%, #fbfcf8 100%); box-shadow: 0 12px 38px #173e300a; }
+.map-card::before { position: absolute; inset: 0; background-image: radial-gradient(#c9d9ce 0.7px, transparent .7px); background-size: 18px 18px; content: ''; opacity: .32; pointer-events: none; mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 80%, transparent); }
+.ag-canvas { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 290px; }
+.ag-canvas_svg { display: block; width: 100%; height: auto; max-height: 440px; }
+.ag-canvas_svg path { fill: #e4ebe4; fill-opacity: 1; stroke: #fff; stroke-opacity: 1; stroke-width: 1.15; vector-effect: non-scaling-stroke; transition: fill .3s ease; }
+.total-count { display: none; }
+.footer-note { padding: 17px 0 0; color: #9aa6a1; text-align: center; font-size: 11px; }
+
+@media (max-width: 760px) {
+  .dashboard { width: min(100% - 36px, 600px); padding-top: 19px; }
+  .topbar { margin-bottom: 28px; }
+  .top-note { display: none; }
+  .welcome { align-items: flex-start; flex-direction: column; gap: 18px; margin-bottom: 20px; }
+  .family-form { gap: 7px; }
+  .family-form > label { min-height: 35px; padding: 0 12px; font-size: 11px; }
+  .trip-panel { grid-template-columns: 1fr; }
+  .trip-intro { padding: 25px 23px 20px; }
+  .trip-intro h2 { font-size: 22px; }
+  .trip-stat { margin: 0 14px 14px; padding: 16px 19px; }
+  .stat-number { font-size: 32px; }
+  .map-heading { margin-top: 28px; }
+  .map-card { min-height: 220px; padding: 12px 8px; border-radius: 19px; }
+  .ag-canvas { min-height: 210px; }
+}
+@media (max-width: 430px) {
+  .add-form { gap: 7px; }
+  .add-form input[type='text'] { height: 46px; padding: 0 12px; font-size: 12px; }
+  .add-form button { min-width: 88px; padding: 0 13px; }
+  .map-heading span { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
